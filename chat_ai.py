@@ -1,8 +1,14 @@
+"""
+AI 辅助生成测试用例（人工评审后再落地）
+"""
 import os
 from openai import OpenAI
+from dotenv import load_dotenv
+
+load_dotenv()
 
 client = OpenAI(
-    api_key=os.environ.get('DASHSCOPE_API_KEY'),
+    api_key=os.getenv('AI_API_KEY'),
     base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
 )
 
@@ -38,6 +44,7 @@ def generate_test_cases(feature, count=10):
 
 # 测试一下
 if __name__ == "__main__":
+
     feature = input("请输入要测试的功能：")  # 比如输入"登录功能"
     result = generate_test_cases(feature)
     print(result)
@@ -45,4 +52,4 @@ if __name__ == "__main__":
     # 保存到yaml文件
     with open(f"data/ai_case.yaml", "w", encoding="utf-8") as f:
         f.write(result)
-    print(f"\n已保存到 data/ai_case.yaml,审核后可复制到data/test_data.yaml")
+    print(f"\n已保存到 data/ai_case.yaml,审核后可复制到data/ai_case_reviewed_data.yaml")

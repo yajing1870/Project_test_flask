@@ -12,7 +12,12 @@ class ApiClient:
         self.max_retries=max_retries
         #如果有传token则更新请求头
         if token:
-            self.session.headers.update({"Authorization":f"Bearer{token}"})
+            self.set_token(token)
+    def set_token(self,token):
+        self.session.headers.update({"Authorization":f"Bearer{token}"})
+    def clear_token(self):#这里清的是客户端上的，而登出接口中清的是服务器的
+        self.session.headers.pop("Authorization",None)#删掉token头
+        self.session.cookies.clear()#清掉Cookie（因为 Flask 登录会写 session cookie，不清的话换账号可能串）
     #统一请求入口
     def _request(self,method,path,**kwargs):
         url=f"{self.base_url}{path}"
@@ -41,7 +46,20 @@ class ApiClient:
                     time.sleep(1)
                     continue
                 raise
-    #封装CRUD
+    #-------------封装登陆--------------------
+    #登陆
+    def login(self,username,password):
+        return self._request(
+            "POST","/api/login",json={"username":username,"password":password}
+        )
+    #登出
+    def logout(self):
+        return self._request("POST","/api/logout")
+    #查询当前用户
+    def me(self):
+        return self._request("GET","/api/me")
+
+    #------------封装CRUD-------------------
     #获取全部书籍
     def get_all_book(self):
         return self._request("GET","/books")
@@ -61,12 +79,11 @@ class ApiClient:
     def close(self):
         self.session.close()
 
-    #封装断言
+    #--------------------封装断言-----------------------
     def assert_success(self,response,expected_status=200):
         assert response.status_code==expected_status,f"状态码错误：期望{expected_status},实际{response.status_code}"
         data=response.json()
         assert data["code"]==0,f"业务失败：{data.get('message')}"
-
         return data
     def assert_error(self,response,excepted_status):
         assert response.status_code==excepted_status

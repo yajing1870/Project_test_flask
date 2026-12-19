@@ -29,3 +29,7 @@ report/
 # 操作系统垃圾
 .DS_Store
 Thumbs.db
+
+# Allure 测试产物
+allure-report/
+allure-results/

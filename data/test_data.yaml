@@ -1,4 +1,16 @@
 #test_data.yaml
+#测试账号
+accounts:
+  admin:
+    username: "admin"
+    password: "admin123"
+    role: "admin"
+  reader:
+    username: "reader"
+    password: "reader123"
+    role: "user"
+
+#测试数据
 test_book:
   - title: "测试书1"
     author: "测试作者1"
