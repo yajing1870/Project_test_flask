@@ -24,7 +24,7 @@
 ## 项目结构
 ```
 Project_test_flask/
-├──allure-repoort               #测试报告
+├──allure-report               #测试报告
 ├──allure-results               #测试过程 
 ├── tests/ # 测试用例目录
 │ ├──__init__.py
