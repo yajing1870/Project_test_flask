@@ -79,8 +79,8 @@ pytest tests/ -v
 ## 生成Allure报告
 
 ```bash
-allure generate allure-report -o report --clean
-allure open report
+allure generate allure-report -o allure-report --clean
+allure open allure-report
 ```
 
 ---
@@ -109,9 +109,37 @@ allure open report
 
 
 ---
-## 测试结果
+## 用例覆盖说明
 
-http://localhost:63342/Project\_test\_flask/report/index.html?\_ijt=odn4kg6opjbvk8e5s2ep8ua665\&\_ij\_reload=RELOAD\_ON\_SAVE
+本项目共设计并落地 47 条自动化回归用例（由接口、UI 冒烟及参数化场景展开），覆盖以下模块：
+
+| 模块 | 覆盖场景 | 用例类型 |
+|---|---|---|
+| 登录/登出 | 正确账号密码、错误用户名、错误密码、空参数、异常输入 | 接口自动化 + UI冒烟 |
+| Token鉴权 | 未登录访问、无效/缺失Token、登录态隔离 | 接口自动化 |
+| 角色权限 | 普通用户/管理员权限差异、越权访问 | 接口自动化 + UI冒烟 |
+| 图书CRUD | 新增、查询、修改、删除、不存在数据、非法参数 | 接口自动化 |
+| AI生成用例落地 | AI生成→人工评审→YAML落地→pytest执行，剔除系统不存在功能 | 接口自动化 |
+| UI冒烟 | 登录跳转、错误密码提示、新增图书区域角色可见性 | Playwright UI |
+
+说明：
+- 自动化主要覆盖接口回归与核心UI冒烟；少量探索性/边界场景采用手工验证后补充进YAML回归。
+- 所有自动化用例均执行通过，报告见下方截图。
+- 全量执行时曾发现前置登录态污染“未登录查询”用例，通过 fixture 清理 Token/Session 实现用例隔离，提升套件稳定性。
+---
+
+## 测试报告
+
+使用 Allure 生成可视化测试报告，共执行 47 条自动化用例，全部通过。
+
+### 总览
+![Allure 总览](screenshots/allure-overview.png)
+
+### 用例模块分布
+![Allure 分组](screenshots/allure-suites.png)
+
+### 单个用例执行详情
+![Allure 用例详情](screenshots/allure-case-detail.png)
 
 
 
